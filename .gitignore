@@ -1,0 +1,14 @@
+# 本地临时产物
+.work/
+.tmp/
+.check/
+node_modules/
+
+# 大体积截图 / 渲染图，不进站点仓库（保留在本地）
+diorama/shots/
+blender/renders/
+*.blend1
+*.zip
+*.log
+.DS_Store
+Thumbs.db

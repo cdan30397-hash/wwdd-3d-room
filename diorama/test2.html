@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;height:100%;background:#aa0000;overflow:hidden}
+#hud{position:fixed;left:0;top:0;z-index:9;font:20px monospace;color:#fff;padding:10px}</style>
+</head>
+<body>
+<div id="hud">boot…</div>
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js","three/addons/":"/vendor/jsm/"}}</script>
+<script type="module">
+const hud = document.getElementById('hud');
+try {
+  const THREE = await import('three');
+  hud.textContent = 'three ' + THREE.REVISION;
+
+  const r = new THREE.WebGLRenderer({ antialias: true });
+  r.setSize(innerWidth, innerHeight);
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  document.body.appendChild(r.domElement);
+  document.body.style.background = '#00aa00';
+
+  const s = new THREE.Scene();
+  s.background = new THREE.Color('#2b3f55');
+  const c = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+  c.position.set(3, 3, 5); c.lookAt(0, 0, 0);
+
+  const m = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(1, 0.35, 120, 16),
+    new THREE.MeshStandardMaterial({ color: '#e8a13a', roughness: 0.35 })
+  );
+  s.add(m);
+  const l = new THREE.DirectionalLight(0xffffff, 3); l.position.set(3, 5, 2); s.add(l);
+  s.add(new THREE.AmbientLight(0x8899bb, 1.2));
+
+  let frames = 0, t = 0;
+  function loop() {
+    requestAnimationFrame(loop);
+    t += 0.02; frames++;
+    m.rotation.y = t;
+    r.render(s, c);
+    hud.textContent = 'three ' + THREE.REVISION + ' | frames ' + frames + ' | ' + innerWidth + 'x' + innerHeight;
+  }
+  loop();
+} catch (e) {
+  hud.textContent = 'FAIL: ' + (e && (e.stack || e.message) || e);
+  document.body.style.background = '#aa0000';
+}
+</script>
+</body></html>

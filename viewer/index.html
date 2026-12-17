@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="build-version" content="20261217-135435-920e" />
+<title>老客厅 · 动漫风可交互场景</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0c0e; overflow: hidden; }
+  canvas { display: block; }
+  #loading {
+    position: fixed; inset: 0; display: grid; place-items: center;
+    color: rgba(255,255,255,.6); font: 13px system-ui, sans-serif; letter-spacing: .1em;
+    transition: opacity .6s ease; pointer-events: none;
+  }
+  #panel {
+    position: fixed; left: 16px; top: 16px; width: 208px;
+    padding: 12px 12px 10px; border-radius: 14px;
+    background: rgba(26, 20, 16, 0.62); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 224, 180, 0.18);
+    color: #f6e7d2; font: 12px/1.5 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    box-shadow: 0 8px 28px rgba(0,0,0,.35); user-select: none;
+  }
+  #panel h1 { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #ffe4b8; }
+  #panel .lbl { font-size: 11px; opacity: .65; margin: 8px 0 4px; letter-spacing: .06em; }
+  #panel .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  #panel .row.row2 { grid-template-columns: repeat(2, 1fr); }
+  #panel button {
+    border: 1px solid rgba(255, 224, 180, 0.22); border-radius: 8px;
+    background: rgba(255, 240, 220, 0.06); color: #f6e7d2;
+    padding: 5px 2px; font: inherit; cursor: pointer; transition: all .15s ease;
+  }
+  #panel button:hover { background: rgba(255, 230, 200, 0.16); }
+  #panel button.on { background: rgba(255, 190, 110, 0.85); color: #2b1a0b; border-color: transparent; font-weight: 600; }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 20px; text-align: center;
+    font: 12px/1.6 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: rgba(255,255,255,.62); letter-spacing: .04em; pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,.6);
+  }
+  #hint b { font-weight: 600; color: rgba(255,255,255,.88); }
+</style>
+</head>
+<body>
+<div id="loading">载入中…</div>
+<div id="panel">
+  <h1>老客厅 · 光景</h1>
+  <div class="lbl">机位</div>
+  <div class="row">
+    <button data-view="0">进门</button>
+    <button data-view="1">客厅</button>
+    <button data-view="2">窗墙</button>
+    <button data-view="3">俯视</button>
+  </div>
+  <div class="lbl">时间光效</div>
+  <div class="row">
+    <button data-time="morning">清晨</button>
+    <button data-time="afternoon">午后</button>
+    <button data-time="golden">黄昏</button>
+    <button data-time="night">夜晚</button>
+  </div>
+  <div class="lbl">开关</div>
+  <div class="row row2">
+    <button id="btnLamp">灯管</button>
+    <button id="btnRot">自动旋转</button>
+  </div>
+</div>
+<div id="hint">拖动旋转 · 滚轮缩放 · 右键平移 · 按 <b>1</b>–<b>4</b> 切机位 · 按 <b>T</b> 切时间 · 按 <b>L</b> 开关灯</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../diorama/vendor/three.module.js",
+    "three/addons/": "../diorama/vendor/jsm/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js?v=20261217-135435-920e"></script>
+<script type="module" src="./src/updater.js?v=20261217-135435-920e"></script>
+</body>
+</html>

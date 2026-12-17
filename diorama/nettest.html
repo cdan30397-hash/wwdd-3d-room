@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#111;color:#0f0;font:16px/1.5 monospace;padding:16px;white-space:pre-wrap}</style></head>
+<body>
+<script>
+const urls = ['/src/main.js', '/vendor/three.module.js', '/vendor/jsm/controls/OrbitControls.js', '/vendor/jsm/postprocessing/EffectComposer.js'];
+const out = [];
+(async () => {
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { cache: 'no-store' });
+      const b = await r.arrayBuffer();
+      out.push(`${u}  status=${r.status}  type=${r.headers.get('content-type')}  bytes=${b.byteLength}`);
+    } catch (e) {
+      out.push(`${u}  FETCH ERR: ${e.message}`);
+    }
+  }
+  try { const m = await import('/src/main.js'); out.push('import main.js OK ' + Object.keys(m).join(',')); }
+  catch (e) { out.push('import main.js ERR: ' + e.message); }
+  document.body.textContent = out.join('\n');
+  document.body.style.background = '#003300';
+})();
+</script>
+</body></html>
