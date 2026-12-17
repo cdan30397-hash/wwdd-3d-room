@@ -472,8 +472,8 @@ bag.data.materials.append(mat("red_bag", (0.45, 0.03, 0.04), 0.65))
 bpy.ops.object.shade_smooth()
 
 # ───────────── 餐厅家具 ─────────────
-# 长方形全红木餐桌，靠南墙（客厅南面的墙），长边沿东西
-TX, TY = 1.10, 0.45
+# 长方形全红木餐桌，靠北侧（餐厅北墙、入户门西侧），长边沿东西
+TX, TY = 2.70, 7.53
 TL, TW = 1.50, 0.82      # 长(x) × 宽(y)
 TH = 0.78
 box("dtable_top", TL, TW, 0.055, (TX, TY, TH), M_ROSE)
@@ -508,9 +508,9 @@ def dining_chair(name, px, py, face_angle):
     box(name + "_seat_rail", 0.42, 0.03, 0.03, L(0, 0.18, 0.44), M_ROSE, rot=(0, 0, face_angle))
 
 
-# 桌位：桌子靠南墙，3 把红木椅排在北侧，面朝南（-y）
+# 桌位：桌子靠北墙，3 把红木椅排在南侧，面朝北（+y）
 for i, dx in enumerate((-0.45, 0.0, 0.45)):
-    dining_chair("dchair_n%d" % i, TX + dx, TY + TW / 2 + 0.30, -math.pi / 2)
+    dining_chair("dchair_n%d" % i, TX + dx, TY - TW / 2 - 0.30, math.pi / 2)
 
 # 厨房门洞（餐厅西墙）
 box("kitchen_dark", 0.04, 0.95, 2.0, (0.05, 7.30, 1.00), mat("kitchen_void", (0.045, 0.045, 0.05), 0.9))
